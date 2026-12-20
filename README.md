@@ -11,6 +11,8 @@
 
 **A role-aware coordination workspace for donors, NGOs and shelters.**
 
+[Live deployment](https://re-source-ai.vercel.app/auth)
+
 [Quick Start](#-quick-start) · [Features](#-features) · [Demo](#-three-minute-demo) · [Architecture](#-architecture) · [Documentation](#-documentation)
 
 </div>
