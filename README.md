@@ -1,66 +1,212 @@
 # RE:SOURCE AI
 
-**AI-Powered Resource Recovery, Waste Prediction & Smart Redistribution Platform**
+<div align="center">
 
-RE:SOURCE AI is a role-aware coordination workspace for surplus-food listings, NGO/shelter pickup requests, dispatch handover, forecasting and impact reporting. It was prepared for the **DATUM Society GenAI Mastermind Challenge at CUI Sahiwal**.
+**AI-assisted surplus food recovery, forecasting, and redistribution**
 
-> **Assessment prototype:** This application supports demonstrations and workflow evaluation. Its local forecasts, priority rules, recipient matches, route estimates and environmental-impact conversions are planning aids—not validated predictions, navigation instructions, food-safety decisions or proof of service. Confirm food handling, addresses and quantities with the responsible people.
+[![Python](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-optional-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![GitHub Stars](https://img.shields.io/github/stars/usman-infinity/RE-SOURCE-AI?style=social)](https://github.com/usman-infinity/RE-SOURCE-AI/stargazers)
 
-## What is included
+**A role-aware coordination workspace for donors, NGOs and shelters.**
 
-- **Super Admin, Donor and NGO/Shelter workspaces:** registration and approval, role-aware profiles, notifications, account and organization review.
-- **Recovery workflow:** post a surplus listing, request a pickup, accept or reject it, record transit and sign a condition-checked handover.
-- **Planning:** local urgency prioritization, capacity/dietary-aware matching, historical/event-based forecasts and dispatch tracking.
-- **Impact:** date- and mode-filtered reports with confirmed handover values separated from estimated meals and modeled environmental metrics; export CSV/JSON or print.
-- **Assistant:** optional OpenAI-backed structured responses with local rule-based guidance where supported. AI output is advisory; safety checks and approvals remain human responsibilities.
-- **100-Meal Cafeteria Demo:** repeatable synthetic scenario that is tagged as demo data and kept out of real-mode impact totals.
-- **Appearance & Themes:** responsive sidebar, keyboard-friendly controls and the 3D background option in Appearance & Themes only.
+[Quick Start](#-quick-start) · [Features](#-features) · [Demo](#-three-minute-demo) · [Architecture](#-architecture) · [Documentation](#-documentation)
 
-## Screenshots
+</div>
 
-These are captures of the running local app, not mockups:
+---
 
-![RE:SOURCE AI desktop workspace](docs/screenshots/workspace-desktop.png)
+RE:SOURCE AI connects surplus food listings with pickup requests and coordinates the full recovery flow:
 
-![RE:SOURCE AI narrow mobile workspace](docs/screenshots/workspace-mobile.png)
+**Publish → Request → Accept → Dispatch → Handover → Report**
 
-## Quick start (Windows PowerShell)
+Donors can post surplus inventory, approved recipients can request and collect it, and Super Admins can manage approvals, operations and impact reporting. The platform also supports local forecasting, advisory matching, optional AI guidance, and clear separation of real from synthetic records.
 
-Use Python 3.10 or later and Node.js 20 or later for the full test suite. From the project root:
+> [!WARNING]
+> This is an assessment prototype, not a food-safety, navigation or operational certification system.
+>
+> Priority scores, recipient matches, forecasts, routes and environmental estimates are planning aids. Responsible people must independently verify food condition, temperatures, allergens, quantities, addresses and local handling requirements.
 
-```powershell
-python -m pip install -r requirements.txt
-if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+---
+
+## ✨ Features
+
+| Area | What it enables |
+|---|---|
+| **Role-aware workspaces** | Separate Donor, NGO/Shelter and Super Admin workflows with approval and account controls |
+| **Recovery workflow** | Listing creation, pickup requests, acceptance/rejection, transit updates and signed handovers |
+| **Smart matching** | Capacity-, location-, storage-, dietary- and deadline-aware recipient ranking |
+| **Forecasting** | Dated historical observations and scheduled-event projections with ranges clearly labeled as illustrative |
+| **AI Copilot** | Optional OpenAI-backed responses plus deterministic local fallbacks where supported |
+| **Impact reporting** | Real/demo filtering, date ranges, confirmed handover values and separate modeled environmental estimates |
+| **Data export** | CSV and JSON exports plus print-ready impact reports |
+| **Demo isolation** | A repeatable 100-meal synthetic scenario kept outside real-mode totals |
+| **Responsive interface** | Desktop, tablet and mobile layouts, keyboard-friendly controls and configurable themes |
+| **Local-first maps** | Optional local MBTiles and OSRM routing; no public tile service is required or enabled |
+
+---
+
+## 🖥️ How it works
+
+```mermaid
+flowchart LR
+    A[Donor publishes surplus] --> B[Approved recipient requests pickup]
+    B --> C[Donor accepts or rejects]
+    C --> D[Dispatch marked in transit]
+    D --> E[Recipient confirms and signs handover]
+    E --> F[Confirmed impact is reported]
+
+    G[Super Admin] --> H[Approves organizations]
+    G --> I[Monitors exceptions]
+    G --> J[Reviews real and demo reports]
+
+    K[AI and local rules] -. advisory guidance .-> B
+    K -. matching and forecasts .-> F
 ```
 
-Edit `.env` before the first launch. Set a private `ADMIN_EMAIL`, `ADMIN_BOOTSTRAP_PASSWORD` (at least 12 characters) and long random `SESSION_SECRET`. Do not replace an existing `.env`; keep the account and database paths already in use. The optional `DEMO_BOOTSTRAP_PASSWORD` creates the synthetic `orhania` recipient account only when explicitly set. No shared demo password is shipped.
+### Core principles
 
-The primary FastAPI app uses `requirements.txt`. To run the alternate Gradio, NiceGUI, or Streamlit entry points, install their optional packages with `python -m pip install -r requirements-demo.txt`.
+- **Human verification stays human.** AI and rules never replace food-safety checks or approval decisions.
+- **Real and synthetic data stay separate.** Demo listings and impact records are explicitly marked with `is_demo=true`.
+- **Confirmed values are distinct from estimates.** Signed handover counts are reported separately from modeled CO₂e and water values.
+- **Access follows role and organization state.** Operations require the appropriate role and approved organization status.
 
-Initialize the operations schema (this does not clear or reset existing rows) and start the primary app:
+---
 
-```powershell
+## 🚀 Quick start
+
+### Prerequisites
+
+- Python **3.12 or later**
+- Node.js **20 or later** for the JavaScript test suite
+- PostgreSQL is optional; local development uses SQLite
+
+### 1. Clone and install
+
+```bash
+git clone https://github.com/usman-infinity/RE-SOURCE-AI.git
+cd RE-SOURCE-AI
+
+python -m venv .venv
+```
+
+Activate the virtual environment:
+
+```bash
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+
+# macOS / Linux
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+### 2. Configure the environment
+
+Create a local environment file:
+
+```bash
+# Windows PowerShell
+Copy-Item .env.example .env
+
+# macOS / Linux
+cp .env.example .env
+```
+
+Set private values before the first launch:
+
+```dotenv
+ADMIN_EMAIL=admin@example.org
+ADMIN_BOOTSTRAP_PASSWORD=replace-with-a-long-random-password
+SESSION_SECRET=replace-with-a-long-random-secret
+AUTH_COOKIE_SECURE=false
+```
+
+`ADMIN_BOOTSTRAP_PASSWORD` must be at least 12 characters. Keep `ADMIN_EMAIL` and `SESSION_SECRET` stable, especially after accounts or sessions are created.
+
+For alternate demo interfaces:
+
+```bash
+python -m pip install -r requirements-demo.txt
+```
+
+### 3. Initialize and run
+
+```bash
 python scripts/migrate_operations.py
 python -m uvicorn web_app:app --host 127.0.0.1 --port 8080
 ```
 
-Open [http://127.0.0.1:8080/](http://127.0.0.1:8080/). If the port is occupied, choose another port, for example `8083`. New organization registrations require Super Admin approval before operational actions are enabled.
+Open **http://127.0.0.1:8080/**
 
-## Deploy to Vercel
+New donor and NGO/Shelter registrations remain pending until the Super Admin approves them.
 
-Vercel serves the FastAPI application through `api/index.py`, which imports `app` from `web_app.py`. Vercel functions do not provide persistent local disk storage, so production uses PostgreSQL for accounts, profiles, operations, and forecasts. Add a PostgreSQL database through the Vercel Marketplace (for example, Neon) and configure its `DATABASE_URL` in the Vercel project.
+---
 
-Set these Vercel environment variables before the first production deployment:
+## 🧪 Three-minute demo
 
-- `DATABASE_URL` — the hosted PostgreSQL connection string.
-- `ADMIN_EMAIL` — the initial Super Admin email.
-- `ADMIN_BOOTSTRAP_PASSWORD` — a private password of at least 12 characters.
-- `SESSION_SECRET` — a long, random, private value.
-- `AUTH_COOKIE_SECURE=true` — required for the HTTPS deployment.
+Use an isolated account and database directory so synthetic data cannot mix with real operational records.
 
-The cloud database starts empty; local SQLite files and their records are not deployed or imported. Keep `.env`, database files, and logs private. Local development continues to use SQLite when `DATABASE_URL` is unset.
+Follow the [three-minute demo run-of-show](docs/demo-guide.md):
 
-After deploying and connecting the PostgreSQL database, you can import the local account, pickup, inventory, dispatch, forecast, and profile rows. Stop local app writers and back up the three SQLite files first. Pull the Vercel environment to the ignored `.env.local`, then run:
+1. Sign in as the Super Admin.
+2. Approve a donor and an NGO/Shelter.
+3. Create a surplus listing.
+4. Submit and accept a pickup request.
+5. Record transit and a signed handover.
+6. Compare real impact data and exports.
+7. Optionally run the synthetic 100-meal scenario.
+
+The 100-meal scenario is **simulated demo data**. It is not evidence of a real pickup or recovery.
+
+---
+
+## 🗄️ Data and storage
+
+Local development uses three independent SQLite stores:
+
+| Store | Default file | Contents |
+|---|---|---|
+| Accounts | `resource_ai_auth.sqlite3` | Users, pickup requests and notifications |
+| Operations | `resource_ai_operations.sqlite3` | Listings, dispatch events and forecast inputs |
+| Organization profiles | `resource_ai_profiles.sqlite3` | Matching directory, profiles and synthetic starter entries |
+
+```dotenv
+AUTH_DB_PATH=resource_ai_auth.sqlite3
+RESOURCE_AI_OPERATIONS_DB=resource_ai_operations.sqlite3
+RESOURCE_AI_PROFILES_DB=resource_ai_profiles.sqlite3
+```
+
+Back up all three files before migration or manual changes. The initialization script is additive and does not reset existing databases.
+
+For PostgreSQL deployment, set `DATABASE_URL`. Serverless environments such as Vercel require hosted storage because local disk is not persistent.
+
+---
+
+## ☁️ Deploy to Vercel
+
+The primary application is exposed through `api/index.py`, which imports `app` from `web_app.py`.
+
+Configure these variables in the Vercel project:
+
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | Hosted PostgreSQL connection string |
+| `ADMIN_EMAIL` | Initial Super Admin identity |
+| `ADMIN_BOOTSTRAP_PASSWORD` | Private bootstrap password of at least 12 characters |
+| `SESSION_SECRET` | Stable, long, random session-signing secret |
+| `AUTH_COOKIE_SECURE=true` | Required for the HTTPS deployment |
+
+Local SQLite files are **not** deployed or imported automatically.
+
+After taking local backups and stopping local writers:
 
 ```powershell
 $env:RESOURCE_AI_ENV_FILE = ".env.local"
@@ -68,75 +214,69 @@ python scripts/migrate_sqlite_to_postgres.py
 Remove-Item Env:RESOURCE_AI_ENV_FILE
 ```
 
-The importer reads local files in read-only mode, preserves existing cloud users and operations rows on key conflicts, updates matching profile rows from the local source, and prints table row counts only. Review any conflicts before relying on imported operational records.
+The importer preserves existing cloud conflicts and reports table row counts. Review key conflicts before relying on imported operational records.
 
-## Data safety, setup and migration
+---
 
-The primary FastAPI app uses three local SQLite stores:
+## 🧰 Development
 
-| Store | Default file | Contents |
-|---|---|---|
-| Accounts | `resource_ai_auth.sqlite3` | Users, pickup requests and notifications |
-| Operations | `resource_ai_operations.sqlite3` | Listings, dispatch events and dated forecast inputs |
-| Organization profiles | `resource_ai_profiles.sqlite3` | Network directory and synthetic starter profiles |
-
-Set `AUTH_DB_PATH`, `RESOURCE_AI_OPERATIONS_DB` and `RESOURCE_AI_PROFILES_DB` to choose the files. A clean profile database seeds a small synthetic network once; existing profile rows are retained. For an assessment/demo, use separate files for all three stores. See the [demo guide](docs/demo-guide.md).
-
-Back up all three database files before making changes. The initializer is additive. To import an earlier JSON export, first back up the target databases, then run:
-
-```powershell
-python scripts/migrate_operations.py --import-json .\legacy-export.json
-```
-
-Imports retain existing listing IDs, skip duplicate IDs and avoid duplicate dispatch stages. For an explicitly synthetic inventory fixture and forecast history, use `--seed-demo`; the command is idempotent for its sample listing and marks it as demo data. Do not point an assessment demo at a database containing real user data.
-
-## Run the 3-minute assessment demo
-
-Follow the [repeatable demo setup and run-of-show](docs/demo-guide.md). It covers sign-in, a listing, urgency/matching, pickup acceptance, transit/handover and impact exports, and distinguishes that real workflow from the simulated 100-meal scenario.
-
-## Architecture and user documentation
-
-- [Architecture](docs/architecture.md) — services, storage boundaries, trust limits and data flow.
-- [User guide](docs/user-guide.md) — role-specific workflows and interface controls.
-- [API reference](docs/api.md) — routes, roles and payload conventions.
-
-### Project layout
+The FastAPI application in `web_app.py` is the supported end-to-end browser workflow. `app.py`, `main.py` and `layout_controls.py` are alternate demonstration entry points, not additional API servers.
 
 ```text
 web_app.py                 FastAPI application and role-aware APIs
-database.py                SQLite/PostgreSQL operations and organization-profile storage
-forecasting.py             Dated, mode-separated projections
-ai_engine.py               Optional AI calls, validation and local fallbacks
-frontend/                  Local React UI, styles, icons and vendored assets
-scripts/migrate_operations.py
-                           Additive initialization/import/demo fixture utility
-tests/                     Python API/workflow tests and Node UI tests
-docs/                      Architecture, API, user and demo guides
-app.py                     Alternate Gradio entry point
-main.py                    Alternate NiceGUI entry point
-layout_controls.py         Streamlit layout-control component
-requirements-demo.txt      Optional dependencies for alternate demo entry points
+database.py                SQLite/PostgreSQL storage
+forecasting.py             Dated forecasts and projections
+ai_engine.py               Optional AI integration and local fallbacks
+frontend/                  HTML, CSS, JavaScript and local assets
+scripts/                   Database initialization and migration utilities
+tests/                     Python API/workflow and Node UI tests
+docs/                      Architecture, API, user and demo documentation
 ```
 
-`web_app.py` is the primary full workflow. The Gradio and NiceGUI entry points are alternative demonstrations, not a second API server sharing the same browser session.
+### Run tests
 
-## Tests
-
-```powershell
+```bash
 python -m unittest discover -s tests -v
 node --test tests/*.test.cjs
 ```
 
-The Python suite exercises role-aware APIs, profile and notification persistence, demo/real separation, recovery transitions and the complete pickup-to-handover workflow. The Node suite checks UI rendering, navigation/header behavior and feature placement. GitHub Actions runs both suites on pushes and pull requests.
+The suite covers role-aware APIs, persistence, demo/real separation, recovery transitions and pickup-to-handover workflows.
 
-## Troubleshooting
+### Docker
 
-- **Admin cannot sign in:** confirm `ADMIN_EMAIL` and `ADMIN_BOOTSTRAP_PASSWORD` in the `.env` used at first setup. Bootstrap does not replace an existing account's password or status.
-- **Session expires after restart:** set a stable, private `SESSION_SECRET`; without it, the app generates an ephemeral key.
-- **Database appears empty:** confirm all database path variables and the process working directory. Real and demo reports are intentionally filtered separately.
-- **No eligible match:** check that the organization is approved, capacity meets the listing quantity, and its location/dietary/storage details are current.
-- **AI unavailable:** local guidance remains available where implemented; set `OPENAI_API_KEY` only if you intend to use the external provider. Do not send sensitive user data to an unapproved provider.
-- **Map tiles or road directions unavailable:** map coordinates may be illustrative zone centroids. Configure local PNG MBTiles and, optionally, a compatible local OSRM service with `RESOURCE_AI_LOCAL_ROUTING=1`; otherwise use the displayed straight-line estimate only for planning.
-- **Frontend tests cannot start:** install Node.js 20+ and verify `node --version`; the UI test files use Node's built-in test runner.
+```bash
+docker build -t re-source-ai .
+mkdir -p data
 
-Review deployment security, backups, privacy requirements, operational food-safety procedures and route data before any real-world use.
+docker run --rm -p 8080:8080 \
+  -v "$PWD/data:/data" \
+  -e ADMIN_EMAIL="admin@example.org" \
+  -e ADMIN_BOOTSTRAP_PASSWORD="replace-with-a-long-random-password" \
+  -e SESSION_SECRET="replace-with-a-long-random-secret" \
+  re-source-ai
+```
+
+Open **http://127.0.0.1:8080/**.
+
+---
+
+## 📚 Documentation
+
+- [Architecture](docs/architecture.md) — services, storage boundaries and data flow
+- [User guide](docs/user-guide.md) — role-specific workflows and interface controls
+- [API reference](docs/api.md) — routes, access roles and request conventions
+- [Demo guide](docs/demo-guide.md) — isolated setup and three-minute assessment run
+
+---
+
+## ⚠️ Operational limits
+
+- Store account, profile and operations data behind appropriate access controls.
+- Back up databases and exports before migration or cleanup.
+- Do not commit `.env` files, database files, logs or exports.
+- Do not send real personal, health or organization information to an unapproved AI provider.
+- Verify food-safety and legal requirements independently for every real collection.
+- Organization approval is a local workflow state, not external accreditation.
+- Use local map data and routing only in the environment they were configured for.
+
+Before real-world use, review security, privacy, backup, food-handling, route and deployment requirements. The application is a local assessment prototype, not a multi-node production service.
