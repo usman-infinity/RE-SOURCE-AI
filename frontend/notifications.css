@@ -1,0 +1,23 @@
+.notice-bell{position:relative;flex:none;display:grid;place-items:center;cursor:pointer}
+.notice-bell svg{width:21px;height:21px}
+.notice-count{position:absolute;top:-4px;right:-5px;min-width:19px;height:19px;padding:0 4px;border:2px solid white;border-radius:20px;background:#bc354b;color:white;font:800 10px/15px sans-serif;text-align:center}
+.notice-count[hidden]{display:none}
+.notice-drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(420px,100vw);height:100dvh;max-height:100dvh;max-width:100vw;box-sizing:border-box;border:0;border-left:1px solid #dce7df;border-radius:20px 0 0 20px;padding:22px;background:#fff;color:#26382d;box-shadow:-14px 0 48px #1b33252b;overflow:auto}
+.notice-drawer::backdrop{background:#18251e66;backdrop-filter:blur(2px)}
+.notice-drawer header,.notice-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.notice-drawer header small{font-size:10px;letter-spacing:1px;font-weight:800;color:#527361}
+.notice-drawer h2{margin:5px 0 14px;font-size:25px;color:#23382b}
+.notice-drawer button{cursor:pointer;font:inherit}
+.notice-close,.notice-toolbar button,.notice-mark{border:1px solid #dce8df;border-radius:10px;background:#f3f8f4;color:#28583c;padding:8px 12px;font-size:12px;font-weight:700}
+.notice-close{font-size:23px;line-height:1}
+.notice-toolbar{justify-content:flex-start;border-bottom:1px solid #e5ece6;padding-bottom:14px}
+.notice-toolbar button:disabled{opacity:.55;cursor:not-allowed}
+.notice-message,.notice-empty{font-size:13px;color:#59695d}
+.notice-feed{display:grid;gap:10px}
+.notice-item{border:1px solid #e1e9e2;border-radius:14px;padding:14px;background:#fafcf9}
+.notice-item.unread{background:#edf7ef;border-color:#b8d9c0}
+.notice-item-title{display:block;text-align:left;border:0;background:none;padding:0;color:#235b39;font-weight:800!important;font-size:15px!important}
+.notice-item p{font-size:13px;line-height:1.5;overflow-wrap:anywhere;margin:7px 0;color:#35453a}
+.notice-item small{display:block;color:#627467;font-size:11px}
+.notice-mark{margin-top:9px;padding:5px 9px;font-size:11px}
+.notice-drawer button:focus-visible,.notice-bell:focus-visible{outline:3px solid #317b56;outline-offset:3px}

@@ -1,0 +1,6 @@
+-r requirements.txt
+streamlit>=1.68
+nicegui>=2.0.0
+gradio>=5.0.0
+pandas
+plotly>=5.24

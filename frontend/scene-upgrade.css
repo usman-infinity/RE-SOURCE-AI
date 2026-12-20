@@ -1,0 +1,47 @@
+/* Background scene, contrast surfaces, and consistent accessible actions. */
+.scene-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.28}
+.scene-fallback{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.72;transition:opacity .35s ease}
+.scene-fallback svg{display:block;width:100%;height:100%}
+body[data-scene="webgl"] .scene-fallback{display:none}
+body[data-scene="fallback"] .scene-canvas{display:none}
+.shell,.auth-layout{position:relative;z-index:1}
+.panel,.admin-console,.listing-card,.searchbar,.admin-metric,.match-batch,.ranked-recipient,.auth-card,.modal,.modal-card,.table-wrap,.chart-panel,.route-panel{background-color:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(255,255,255,.82);box-shadow:0 10px 30px rgba(35,61,43,.09)}
+[data-theme="night"] .panel,[data-theme="night"] .admin-console,[data-theme="night"] .listing-card,[data-theme="night"] .searchbar,[data-theme="night"] .admin-metric,[data-theme="night"] .match-batch,[data-theme="night"] .ranked-recipient,[data-theme="night"] .modal,[data-theme="night"] .modal-card,[data-theme="night"] .table-wrap,[data-theme="night"] .chart-panel,[data-theme="night"] .route-panel{background-color:rgba(18,28,36,.88);border-color:rgba(205,229,212,.2);color:#e6efe8}
+:root{--action-primary:#1e7e52;--action-primary-hover:#166540;--action-secondary:#2b5b84;--action-secondary-hover:#204666;--action-alert:#a94d18;--action-alert-hover:#873a11;--action-danger:#c93b3b;--action-danger-hover:#a32929;--action-disabled:#cbd5e1}
+button{border-radius:10px;transition:transform .18s cubic-bezier(.2,.7,.2,1),background-color .18s,border-color .18s,box-shadow .18s}
+button:not(:disabled):hover{transform:translateY(-1px)}
+button:not(:disabled):active{transform:translateY(0) scale(.98)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #2b5b84;outline-offset:3px}
+.primary,.primary.submit,.claim,.searchgo,.demo-run-button,#run-demo-header,.auth-submit{background:#1e7e52!important;color:#fff!important;border-color:#1e7e52!important;box-shadow:0 5px 13px rgba(30,126,82,.2)}
+.primary:hover,.primary.submit:hover,.claim:hover,.searchgo:hover,.demo-run-button:hover,#run-demo-header:hover,.auth-submit:hover{background:#166540!important;border-color:#166540!important}
+.secondary,.admin-refresh,.admin-edit,.csv-upload,.carousel-ctrl button{background:#2b5b84;color:#fff;border-color:#2b5b84}
+.secondary:hover,.admin-refresh:hover,.admin-edit:hover,.csv-upload:hover,.carousel-ctrl button:hover{background:#204666;color:#fff;border-color:#204666}
+.urgent-action,.critical-action,.priority-action{background:#a94d18!important;color:#fff!important;border-color:#a94d18!important}
+.urgent-action:hover,.critical-action:hover,.priority-action:hover{background:#873a11!important}
+.destructive-action,.cancel-dispatch,.account-actions form button{background:#c93b3b!important;color:#fff!important;border-color:#c93b3b!important}
+.destructive-action:hover,.cancel-dispatch:hover,.account-actions form button:hover{background:#a32929!important}
+button:disabled,.primary:disabled,.claim:disabled{background:#cbd5e1!important;color:#475569!important;border-color:#cbd5e1!important;cursor:not-allowed!important;transform:none!important;box-shadow:none!important;opacity:1}
+.scene-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:7px 10px;border:1px solid #d7e5db;border-radius:10px;background:rgba(240,247,244,.96);color:#1e6251;font-size:10px;font-weight:800;white-space:nowrap;box-shadow:0 3px 12px rgba(33,69,48,.08)}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.scene-canvas{display:none}.scene-fallback{display:block!important}}
+
+
+.appearance-motion-slot { margin-top: 10px; }
+.appearance-motion-slot .scene-toggle {
+  position: static !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 40px;
+  padding: 9px 12px;
+  border-radius: 10px;
+}
+.appearance-motion-slot .scene-toggle-label { display: inline !important; }
+.auth-appearance { margin: 14px 0; }
+.auth-appearance summary { cursor: pointer; font-weight: 600; }
+
+/* The motion control belongs exclusively inside Appearance. */
+.scene-toggle:not(.appearance-motion-slot .scene-toggle) { display: none !important; }

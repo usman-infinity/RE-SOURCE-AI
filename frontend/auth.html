@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f7f1">
+  <title>Sign in · RE:SOURCE AI</title>
+  <link rel="stylesheet" href="/static/auth.css?v=ui-3d-20261218a">
+  <link rel="stylesheet" href="/static/scene-upgrade.css?v=appearance-20261219b">
+  <script defer src="/static/auth.js?v=ui-3d-20261218a"></script>
+  <script defer src="/static/background.js?v=appearance-20261220a"></script>
+<link rel="stylesheet" href="/static/fonts.css">
+</head>
+<body>
+  <main class="auth-layout">
+    <section class="auth-story">
+      <a class="brand" href="/auth"><span class="brand-icon">↻</span><span>RE:SOURCE <b>AI</b></span></a>
+      <div class="story-copy">
+        <span class="eyebrow"><i></i> THE COMMUNITY FOOD NETWORK</span>
+        <h1>Good food moves<br>further <em>together.</em></h1>
+        <p>Connect kitchens, community organizations, and volunteers to make surplus count.</p>
+        <div class="story-stats"><div><b>01</b><span>Share surplus</span></div><div><b>02</b><span>Find a local match</span></div><div><b>03</b><span>Verify the handover</span></div></div>
+      </div>
+      <div class="story-art" aria-hidden="true"><span class="art-leaf leaf-one">✳</span><span class="art-plate">🥗</span><span class="art-leaf leaf-two">✦</span><div class="art-tag">Food rescue, reimagined</div></div>
+      <small class="auth-foot">RE:SOURCE AI · Save good food. Strengthen local communities.</small>
+    </section>
+
+    <section class="auth-card" aria-label="Account access">
+      <div class="auth-heading"><span class="eyebrow">WELCOME TO RE:SOURCE</span><h2>Good to have you here.</h2><p>Sign in to continue or register your organization.</p></div>
+      <div class="mode-tabs" role="tablist" aria-label="Choose account action">
+        <button type="button" class="mode-tab selected" data-mode="signin" role="tab" aria-selected="true">Sign in</button>
+        <button type="button" class="mode-tab" data-mode="signup" role="tab" aria-selected="false">Create account</button>
+        <button type="button" class="mode-tab admin-tab" data-mode="admin" role="tab" aria-selected="false">Admin</button>
+      </div>
+      <div id="auth-feedback" class="auth-feedback" role="status" aria-live="polite" hidden></div>
+
+      <form id="signin-form" class="auth-form">
+        <label>Email address<input name="email" type="email" autocomplete="username" placeholder="you@organization.org" required maxlength="254"></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></label>
+        <button class="auth-submit" type="submit">Sign in <span>→</span></button>
+        <p class="form-note">Donor and recipient organization accounts use the same sign-in.</p>
+      </form>
+
+      <form id="admin-form" class="auth-form" hidden>
+        <div class="admin-lock"><span>🔐</span><div><b>Super Admin sign-in</b><small>Reserved for the system owner account.</small></div></div>
+        <label>Admin email<input name="email" type="email" value="__ADMIN_EMAIL__" readonly autocomplete="username"></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Super Admin password" required></label>
+        <button class="auth-submit" type="submit">Open control panel <span>→</span></button>
+      </form>
+
+      <form id="signup-form" class="auth-form signup-form" hidden>
+        <div class="form-grid">
+          <label>Account type<select id="account-type" name="account_type" required><option value="donor">Donor organization</option><option value="recipient">Recipient organization</option></select></label>
+          <label id="category-label">Donor category<select id="org-category" name="org_category" required></select></label>
+          <label class="wide">Organization name<input name="org_name" placeholder="e.g., Al-Madina Restaurant" required maxlength="160"></label>
+          <label>Authorized worker<input name="worker_name" placeholder="Full name" required maxlength="160"></label>
+          <label>Worker designation<input name="designation" placeholder="Kitchen Manager" required maxlength="160"></label>
+          <label class="wide">Official email<input name="email" type="email" autocomplete="email" placeholder="name@organization.org" required maxlength="254"></label>
+          <label>Contact phone<input name="phone" type="tel" autocomplete="tel" placeholder="+92 300 0000000" required maxlength="40"></label>
+          <label>City / location<input name="location" placeholder="Karachi, Clifton" required maxlength="160"></label>
+          <label>Daily meal capacity<input name="capacity" type="number" min="0" max="1000000" value="0" required></label>
+          <label>Storage available<select name="storage" required><option>Hot-Box</option><option>Refrigerated</option><option>Ambient</option></select></label>
+          <label>Password<input name="password" type="password" autocomplete="new-password" minlength="12" placeholder="At least 12 characters" required></label>
+          <label>Confirm password<input name="confirm_password" type="password" autocomplete="new-password" minlength="12" placeholder="Enter it again" required></label>
+        </div>
+        <button class="auth-submit" type="submit">Create organization account <span>→</span></button>
+        <p class="form-note">New organizations need Super Admin approval before operational actions are enabled. The reserved Super Admin address cannot register here.</p>
+      </form>
+      <details class="auth-appearance"><summary>Appearance &amp; Themes</summary><div class="appearance-motion-slot"></div></details>
+      <div class="privacy-note"><span>◈</span><p>Your password is stored as a salted, slow hash. Never share your password with another organization.</p></div>
+    </section>
+  </main>
+</body>
+</html>

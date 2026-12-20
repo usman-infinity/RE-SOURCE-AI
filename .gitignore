@@ -1,0 +1,32 @@
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.vercel/
+
+# Python environments and generated files
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local databases, SQLite journals, and logs
+*.sqlite3*
+*.sqlite*
+*.db
+*.db-*
+*.log
+
+# Build output and temporary files
+build/
+dist/
+*.tmp
+*.bak
+*.swp
+Thumbs.db
