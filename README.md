@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0b1120,55:0b1120,80:10b981,100:06b6d4&height=240&section=header&text=RE%3ASOURCE%20AI&fontSize=54&fontColor=10b981&fontAlignY=35&desc=AI-Powered%20Surplus%20Food%20Recovery%20%26%20Smart%20Redistribution&descSize=18&descColor=06b6d4&descAlignY=58&animation=fadeIn" alt="RE:SOURCE AI — AI-Powered Surplus Food Recovery & Smart Redistribution" width="100%" />
+  <img src="assets/banner.svg" alt="RE:SOURCE AI — AI-Powered Surplus Food Recovery & Smart Redistribution" width="100%" />
 </h1>
 
 <div align="center">
