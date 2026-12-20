@@ -812,7 +812,7 @@ def home(request: Request):
     page = page.replace('https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js', '/static/vendor/react.min.js')
     page = page.replace('https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js', '/static/vendor/react-dom.min.js')
     page = re.sub(r'<link[^>]+(?:fonts\.googleapis\.com|fonts\.gstatic\.com)[^>]*>', '', page)
-    page = page.replace('</head>', '<link rel="stylesheet" href="/static/fonts.css"><link rel="stylesheet" href="/static/vendor/leaflet.css"><script defer src="/static/vendor/leaflet.js"></script><link rel="stylesheet" href="/static/workspace-upgrade.css"><script defer src="/static/workspace-upgrade.js"></script><script defer src="/static/workspace-views.js"></script></head>', 1)
+    page = page.replace('</head>', '<link rel="stylesheet" href="/static/fonts.css"><link rel="stylesheet" href="/static/vendor/leaflet.css"><script defer src="/static/vendor/leaflet.js"></script><link rel="stylesheet" href="/static/workspace-upgrade.css"><script defer src="/static/workspace-upgrade.js?v=search-errors-1"></script><script defer src="/static/workspace-views.js"></script></head>', 1)
     page = page.replace("</head>", '<link rel="stylesheet" href="/static/profile-workspace.css?v=profile-workspace-20261219b"></head>', 1)
     page = page.replace("</head>", '<link rel="stylesheet" href="/static/notifications.css?v=20261219a"><script defer src="/static/notifications.js?v=20261219a"></script></head>', 1)
     page = page.replace("</head>", '<link rel="stylesheet" href="/static/pickup-requests.css?v=pickup-requests-20261219a"></head>', 1)
@@ -831,7 +831,12 @@ def home(request: Request):
     return HTMLResponse(page, headers=HTML_UTF8_HEADERS)
 
 @app.get("/api/inventory")
-def inventory(request: Request, mode: str = 'real'): return _mode_rows(_visible_inventory(request.state.user), mode)
+def inventory(request: Request, mode: str = 'real'):
+    try:
+        return _mode_rows(_visible_inventory(request.state.user), mode)
+    except Exception:
+        logger.exception('Could not load inventory')
+        raise HTTPException(status_code=503, detail='Listings are temporarily unavailable. Please try again.') from None
 
 
 @app.get('/api/dispatch')

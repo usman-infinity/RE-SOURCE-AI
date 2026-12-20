@@ -13,21 +13,31 @@ class Element {
   close(){this.open=false;this.listeners.close?.();}
   remove(){}
 }
-function searchEnvironment(){
+function searchEnvironment(fetchOverride){
   const handlers={},body=new Element('body');
   const document={body,createElement:t=>new Element(t),querySelector:()=>null,
     addEventListener:(k,fn)=>handlers['document:'+k]=fn};
   const window={React:{Component:class {}},__DATA_MODE__:'real',addEventListener:(k,fn)=>handlers[k]=fn,
     dispatchEvent:()=>{throw Error('Unexpected navigation event');}};
   const context={window,document,location:{assign:()=>{throw Error('Unexpected navigation');}},
-    fetch:async()=>({ok:true,json:async()=>[{record_id:'1',food_item:'Rice',hotel:'Campus',
-      location:'Central',category:'Hot Meal',quantity:'10 meals',storage_condition:'Hot Holding',allocation_status:'AVAILABLE'}]}),
+    fetch:fetchOverride|| (async()=>({ok:true,json:async()=>[{record_id:'1',food_item:'Rice',hotel:'Campus',
+      location:'Central',category:'Hot Meal',quantity:'10 meals',storage_condition:'Hot Holding',allocation_status:'AVAILABLE'}]})),
     setTimeout,clearTimeout,URL,CustomEvent:class {}};
   vm.runInNewContext(fs.readFileSync('frontend/workspace-upgrade.js','utf8'),context);
   handlers['document:DOMContentLoaded']();
   return {handlers,body,window};
 }
 function flatten(node){return [node.textContent||'',...(node.children||[]).map(flatten)].join(' ');}
+
+test('search handles non-JSON server responses with a retry message',async()=>{
+  const {handlers,body}=searchEnvironment(async()=>({ok:false,json:async()=>{throw SyntaxError('Unexpected token I');}}));
+  handlers['resource-search']({detail:{query:'Rice',category:'All food',time:'Any pickup time'}});
+  await new Promise(r=>setTimeout(r,0));
+  const results=body.children[0].children[1].children[2];
+  assert.match(flatten(results),/temporarily unavailable/);
+  assert.match(flatten(results),/Retry/);
+  assert.doesNotMatch(flatten(results),/Unexpected token/);
+});
 test('global search debounces without changing navigation and resets on close',async()=>{
   const {handlers,body}=searchEnvironment();
   handlers['resource-search']({detail:{query:'Rice',category:'All food',time:'Any pickup time'}});

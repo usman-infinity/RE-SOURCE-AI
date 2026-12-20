@@ -1,6 +1,15 @@
 (() => {
   const mode = () => window.__DATA_MODE__ || 'real';
-  const get = async path => { const response=await fetch(path);const data=await response.json();if(!response.ok)throw Error(data.detail||'Unable to load data.');return data; };
+  const get = async path => {
+    let response;
+    try { response=await fetch(path); }
+    catch (_) { throw Error('Could not connect. Check your connection and try again.'); }
+    let data;
+    try { data=await response.json(); }
+    catch (_) { throw Error('Listings are temporarily unavailable. Please try again.'); }
+    if(!response.ok) throw Error(typeof data?.detail==='string'?data.detail:'Unable to load data. Please try again.');
+    return data;
+  };
   const text=(tag,value,cls='')=>{const node=document.createElement(tag);node.textContent=value;if(cls)node.className=cls;return node;};
   const button=(label,action)=>{const node=text('button',label,'workspace-action');node.type='button';node.onclick=action;return node;};
   function dialog(title){const node=document.createElement('dialog');node.className='workspace-dialog';const header=document.createElement('header');const close=button('×',()=>node.close());close.setAttribute('aria-label','Close');header.append(text('h2',title),close);node.append(header);node.addEventListener('close',()=>node.remove(),{once:true});document.body.append(node);return node;}
@@ -53,7 +62,7 @@
         return (!q||`${r.food_item} ${r.hotel} ${r.location}`.toLowerCase().includes(q))&&(cat==='All food'||r.category===cat)&&timeMatch;
       });results.replaceChildren();if(!found.length)results.append(text('p','No matching listings. Try another search.'));for(const row of found){const card=text('article','','workspace-search-card');listingDetails(row,card);card.append(button('View listing',()=>{node.close();window.__openEntityDetail({type:'listing_match',entity_id:row.record_id,title:'Listing details'});}));results.append(card);}};
       input.oninput=()=>{clearTimeout(timer);timer=setTimeout(render,250);};category.onchange=render;time.onchange=render;
-      get('/api/inventory?mode='+mode()).then(data=>{rows=data.filter(x=>x.allocation_status==='AVAILABLE');render();}).catch(error=>results.replaceChildren(text('p',error.message),button('Retry',()=>{node.close();window.dispatchEvent(new CustomEvent('resource-search',{detail:event.detail}));})));
+      get('/api/inventory?mode='+mode()).then(data=>{if(!Array.isArray(data))throw Error('Listings are temporarily unavailable. Please try again.');rows=data.filter(x=>x.allocation_status==='AVAILABLE');render();}).catch(error=>results.replaceChildren(text('p',error.message),button('Retry',()=>{node.close();window.dispatchEvent(new CustomEvent('resource-search',{detail:event.detail}));})));
       node.addEventListener('close',()=>clearTimeout(timer),{once:true});
     });
   });
